@@ -214,6 +214,12 @@ The demo is a static site: the whole firewall and the demo bot run in the browse
 - Streaming is turned off: the whole answer is checked before the user sees any of it, so replies arrive in one piece.
 - The event log is kept in memory on the server (last 500 verdicts), with personal data already redacted.
 
+## Why TypeScript
+
+The scanner, the proxy and the browser demo share one core package, so the rules and the classifier that run in the live demo are the same code the proxy runs. Strict types keep the finding, policy and verdict shapes identical across all three, and the classifier is plain TypeScript with no ML library, so it runs in a browser tab as well as on a server.
+
+See [SECURITY.md](SECURITY.md) for the threat model and what Airlock does not protect against.
+
 ## Tech stack
 
 TypeScript · Fastify 5 · zod · React 19 · Vite 6 · Tailwind CSS 4 · Vitest · Playwright · Docker · GitHub Actions
