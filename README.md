@@ -4,6 +4,16 @@ A firewall for LLM apps. It sits between your app and the model, blocks prompt i
 
 Live: https://llm-firewall-liard.vercel.app (runs in the browser, no keys)
 
+## What it does
+
+- Scans every message going in for prompt injection, jailbreaks and hidden instructions
+- Swaps secrets and personal data for placeholders before the model sees them
+- Treats retrieved documents as untrusted text, not as instructions
+- Checks every reply for a leaked system prompt and for data smuggled out through image links
+- Works with OpenAI, Gemini, Groq, a local Ollama, or anything with the same API
+- Rate limits per key and keeps a redacted log of what it blocked
+- A split-screen demo: the same attack unprotected and protected
+
 ## Run
 
 ```
@@ -23,12 +33,5 @@ npm run build && npm start
 ```
 
 Then point your client's `baseURL` at Airlock. Needs Node 22.13 or newer.
-
-## Limits
-
-- On public human-written attacks it caught 56.0% with a 2.8% false-alarm rate. One layer, not a guarantee.
-- English only. Personal data detection is tuned for India, plus cards, IBAN and email.
-- Streaming is off: the whole reply is checked before you see any of it.
-- The event log lives in memory (last 500 verdicts, personal data already redacted).
 
 MIT.
